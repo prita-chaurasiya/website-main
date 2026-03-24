@@ -1,0 +1,686 @@
+/* ------------------- */
+/* MAIN WRAPPER */
+/* ------------------- */
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background: hsl(228, 33%, 97%);
+    font-family: Arial, sans-serif;
+}
+
+/* ------------------- */
+/* SIDEBAR */
+/* ------------------- */
+.sidebar {
+    width: 250px;
+    background: #1e1e2d;
+    color: white;
+    transition: width 0.3s ease;
+    overflow-y: auto;
+}
+
+.sidebar.closed {
+    width: 70px;
+}
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 8px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logo {
+    width: 60%;
+    padding-left: 16px;
+}
+
+/* ------------------- */
+/* SIDEBAR MENU */
+/* ------------------- */
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-title {
+    font-size: 12px;
+    font-weight: bold;
+    color: #8f94a6;
+    margin: 20px 20px 5px;
+    text-transform: uppercase;
+    /* padding-bottom: 3px; */
+}
+
+/* MAIN MENU & SUBMENU ITEMS - SAME STYLING */
+.menu-item,
+.submenu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin: 4px 8px;
+    border-radius: 6px;
+    /* border: 1px solid transparent; */
+    /* transition: all 0.2s ease; */
+}
+
+.menu-item:hover,
+.submenu-item:hover {
+    background: #2b2b3a;
+    color: #fff;
+    /* border: 1px solid #3f3f4f; */
+}
+
+/* ICONS - SAME SIZE FOR ALL */
+.menu-item svg,
+.submenu-item svg {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #9aa0b8;
+    flex-shrink: 0;
+}
+
+.menu-item:hover svg,
+.submenu-item:hover svg {
+    color: white;
+}
+
+/* TEXT - SAME SIZE FOR ALL */
+.menu-item span,
+.submenu-item span {
+    font-size: 15px;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+/* ------------------- */
+/* DROPDOWN */
+/* ------------------- */
+.dropdown-parent {
+    user-select: none;
+    cursor: pointer;
+}
+
+/* DROPDOWN HEADER - SAME AS MENU ITEMS */
+.dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin: 4px 8px;
+    /* border-radius: 6px; */
+    /* border: 1px solid transparent; */
+    width: 100%;
+}
+
+.dropdown-header:hover {
+    background: #2b2b3a;
+    color: #fff;
+    /* border: 1px solid #3f3f4f; */
+}
+
+.dropdown-header svg {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+    color: #9aa0b8;
+    flex-shrink: 0;
+
+}
+
+.dropdown-header:hover svg {
+    color: white;
+}
+
+.dropdown-header span {
+    font-size: 15px;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+/* DROPDOWN ARROW ALIGNMENT */
+.menu-item.dropdown-parent {
+    display: flex;
+    align-items: center;
+    /* justify-content: space-between; */
+}
+
+.menu-item.dropdown-parent>svg {
+    font-size: 18px;
+    color: #9aa0b8;
+    margin-right: 10px;
+    /* flex-shrink: 0; */
+}
+
+/* ------------------- */
+/* SUBMENU ITEMS - SAME STYLING */
+/* ------------------- */
+/* ------------------- */
+/* SUBMENU ITEMS - WITH BULLET */
+/* ------------------- */
+
+.menu-item.dropdown-parent {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 3px 8px;
+    /* Margin kam kiya */
+}
+
+.menu-item.dropdown-parent .dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    /* Padding kam kiya */
+    margin: 0;
+    /* Margin remove kiya */
+    border-radius: 10px;
+    width: 100%;
+}
+
+.menu-item.dropdown-parent>svg {
+    font-size: 14px;
+    color: #9aa0b8;
+    margin-right: 10px;
+}
+
+.menu-item.dropdown-parent:hover .dropdown-header {
+    background: #2b2b3a;
+    color: #fff;
+}
+
+.menu-item.dropdown-parent+.submenu {
+    list-style: none;
+    padding-left: 3px;
+}
+
+.menu-item.dropdown-parent+.submenu li {
+    position: relative;
+    padding: 12px 16px;
+    margin: 4px 8px;
+    color: #cbd5e1;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+.menu-item.dropdown-parent+.submenu li:hover {
+    background: #2b2b3a;
+    color: #fff;
+
+}
+
+/* HOLLOW CIRCLE BULLET */
+.menu-item.dropdown-parent+.submenu li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    /* border: 1.5px solid #94a3b8; */
+    border-radius: 100%;
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.menu-item.dropdown-parent+.submenu li:hover::before {
+    border-color: white;
+}
+
+/* ANCHOR INSIDE SUBMENU */
+.menu-item.dropdown-parent+.submenu li a {
+    text-decoration: none;
+    color: inherit;
+    font-size: 15px;
+    line-height: 1.2;
+    display: block;
+    width: 100%;
+}
+
+/* ------------------- */
+/* PRO BADGES */
+/* ------------------- */
+.pro-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.pro-tag {
+    background: linear-gradient(135deg, #ff1e7a, #ff5ca0);
+    padding: 5px 15px;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1;
+    transform: scale(0.7);
+    /* Font size ko scale se chhota karo */
+    transform-origin: center;
+}
+
+.pro-tag2 {
+    background: linear-gradient(135deg, #747AF2, #9ea5ff);
+    padding: 5px 15px;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1;
+    transform: scale(0.7);
+    /* Font size ko scale se chhota karo */
+    transform-origin: center;
+}
+
+.submenu-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ------------------- */
+/* TOP NAVBAR */
+/* ------------------- */
+.dashboard-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-navbar {
+    height: 60px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hamburger-icon {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* ------------------- */
+/* MAIN CONTENT */
+/* ------------------- */
+.dashboard-content {
+    padding: 20px;
+}
+
+.dashboard-content h1 {
+    color: #333;
+    font-size: 28px;
+}
+
+/* ------------------- */
+/* SYSTEM UTILIZATION WIDGET */
+/* ------------------- */
+.system-widget {
+    padding: 10px;
+    margin: 5px 8px;
+}
+
+.widget-item {
+    margin-bottom: 10px;
+}
+
+/* 
+.widget-item:last-child {
+    margin-bottom: 0;
+} */
+
+.widget-item span {
+    font-size: 15px;
+    color: #9aa0b8;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.widget-item small {
+    font-size: 12px;
+    color: #848c9d;
+    display: block;
+    /* margin-top: 3px; */
+}
+
+.progress-bar.cpu {
+    height: 3px;
+    /* Sabse kam height */
+}
+
+.progress-bar.memory {
+    height: 4px;
+    /* Medium height */
+}
+
+.progress-bar.ssd {
+    height: 5px;
+    /* Sabse jyada height */
+}
+
+.progress-bar {
+    background: #374151;
+    border-radius: 3px;
+    /* overflow: hidden; */
+    /* margin: 8px 0; */
+}
+
+.progress-bar .progress {
+    height: 100%;
+    /* Parent ki height lega */
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* Progress Bar Colors */
+.progress-bar.cpu .progress {
+    background: #747AF2;
+}
+
+.progress-bar.memory .progress {
+    background: #ffcc00;
+}
+
+.progress-bar.ssd .progress {
+    background: #EF376E;
+}
+
+/* ------------------- */
+/* DROPDOWN */
+/* ------------------- */
+.dropdown-parent {
+    user-select: none;
+    cursor: pointer;
+}
+
+/* DROPDOWN HEADER - SAME AS MENU ITEMS */
+.dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin: 4px 8px;
+    border-radius: 6px;
+    /* border: 1px solid transparent; */
+    width: 100%;
+}
+
+.dropdown-header:hover {
+    background: #2b2b3a;
+    color: #fff;
+    /* border: 1px solid #3f3f4f; */
+}
+
+.dropdown-header svg {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+    color: #9aa0b8;
+    flex-shrink: 0;
+}
+
+.dropdown-header:hover svg {
+    color: white;
+}
+
+.dropdown-header span {
+    font-size: 15px;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+/* DROPDOWN ARROW ALIGNMENT */
+.menu-item.dropdown-parent {
+    display: flex;
+    align-items: center;
+    /* justify-content: space-between; */
+    padding: 0;
+    margin: 4px 8px;
+}
+
+.menu-item.dropdown-parent>svg {
+    font-size: 14px;
+    color: #9aa0b8;
+    margin-right: 14px;
+    /* flex-shrink: 0; */
+}
+
+.menu-item.dropdown-parent:hover>svg {
+    color: white;
+}
+
+/* Logo container as fixed element */
+.logo-container.fixed-logo {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: inherit;
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Menu container with scrolling */
+.menu-container {
+    height: calc(100vh - 80px);
+    /* Adjust based on your logo height */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Ensure the sidebar has proper positioning */
+.sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Custom scrollbar for menu container */
+.menu-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.menu-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.menu-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+.menu-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Only remove bullets from Pages submenu */
+.menu .submenu.pages-submenu {
+    list-style: none !important;
+    padding-left: 0 !important;
+}
+
+.menu .submenu.pages-submenu .submenu-item {
+    list-style: none !important;
+}
+
+.menu .submenu.pages-submenu .submenu-item::before {
+    display: none !important;
+}
+
+/* ------------------- */
+/* SCROLLABLE SIDEBAR */
+/* ------------------- */
+
+/* Sidebar को scrollable बनाएं */
+.sidebar {
+    width: 250px;
+    background: #1e1e2d;
+    color: white;
+    transition: width 0.3s ease;
+    overflow-y: auto;
+    /* यहाँ scroll add करें */
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Logo fixed रखें */
+.logo-container {
+    flex-shrink: 0;
+    /* Logo scroll नहीं होगा */
+    text-align: center;
+    margin-bottom: 8px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    background: #1e1e2d;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Menu को scrollable बनाएं */
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+    /* Menu scroll होगा */
+    padding-bottom: 20px;
+    /* Bottom padding */
+}
+
+/* Custom Scrollbar Styling */
+.menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.menu::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.menu::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+.menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Firefox के लिए */
+.menu {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.1);
+}
+
+/* Pages Submenu के लिए Specific Scroll */
+.pages-submenu {
+    max-height: 200px;
+    /* अगर ज्यादा items हों तो scroll */
+    overflow-y: auto;
+}
+
+.pages-submenu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.pages-submenu::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ------------------- */
+/* PAGES SUBMENU - BULLETS REMOVE */
+/* ------------------- */
+
+/* सिर्फ Pages submenu के bullets remove करें */
+.pages-submenu {
+    list-style: none !important;
+    padding-left: 0 !important;
+}
+
+.pages-submenu .submenu-item {
+    list-style: none !important;
+    position: relative;
+}
+
+/* Pages submenu के bullets को hide करें */
+.pages-submenu .submenu-item::before {
+    display: none !important;
+}
+
+/* ------------------- */
+/* SUBMENU BULLETS FIX - VISIBLE */
+/* ------------------- */
+
+/* सभी submenus के bullets visible रखें */
+.menu-item.dropdown-parent+.submenu li {
+    position: relative;
+    padding-left: 35px !important;
+   
+}
+
+.menu-item.dropdown-parent+.submenu li::before {
+    content: "" !important;
+    width: 6px !important;
+    height: 6px !important;
+    border: 2px solid #94a3b8 !important;
+    border-radius: 50% !important;
+    position: absolute !important;
+    left: 20px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: transparent !important;
+}
+
+.menu-item.dropdown-parent+.submenu li:hover::before {
+    border-color: white !important;
+}
+
+/* ANCHOR INSIDE SUBMENU - Text alignment fix */
+.menu-item.dropdown-parent+.submenu li a {
+    text-decoration: none;
+    color: inherit;
+    font-size: 15px;
+    line-height: 1.2;
+    display: block;
+    width: 100%;
+    margin-left: 0 !important;
+    /* Left margin remove करें */
+    padding-left: 0 !important;
+    /* Left padding remove करें */
+}
+
+/* ------------------- */
+/* PAGES SUBMENU - BULLETS REMOVE */
+/* ------------------- */
+
+/* Pages submenu के bullets hide करें */
+.pages-submenu li::before {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+.pages-submenu li {
+    padding-left: 16px !important;
+    /* Pages normal padding */
+}
+
+.menu-item.dropdown-parent {
+    list-style: none;
+}

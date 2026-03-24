@@ -1,0 +1,212 @@
+/* ===== BASE STYLES ===== */
+body {
+    background: #3271ef;
+    font-family: "Georgia", "serif";
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== AUTH WRAPPER ===== */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ===== AUTH CARD ===== */
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.auth-card h2 {
+    margin-bottom: 20px;
+    color: #3f3f3f;
+}
+
+/* ===== TITLE HEADING ===== */
+.title-heading {
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.underline-part {
+    border-bottom: 2px solid #3f51f5;
+    padding-bottom: 2px;
+}
+
+.tight {
+    letter-spacing: -0.5px;
+}
+
+/* ===== INPUT GROUPS ===== */
+.input-group {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 1rem;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    padding: 8px;
+    background: #f0eded;
+    transition: all 0.3s ease;
+}
+
+.input-group:hover {
+    border-color: #3f51f5;
+    box-shadow: 0 0 5px rgba(63, 81, 245, 0.3);
+}
+
+.input-group.error {
+    border-color: #dc3545 !important;
+    background: #ffe6e6;
+}
+
+/* ===== INPUT FIELDS ===== */
+.input-group input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    flex: 1;
+    font-size: 15px;
+    padding: 8px 35px;
+    font-family: "Gill Sans", sans-serif;
+}
+
+.input-group input:focus {
+    outline: none;
+}
+
+/* ===== ICONS ===== */
+.input-icon {
+    position: absolute;
+    left: 12px;
+    color: #6c757d;
+    font-size: 16px;
+    z-index: 2;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 12px;
+    color: #6c757d;
+    cursor: pointer;
+    font-size: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+}
+
+/* ===== BUTTON ===== */
+.auth-card button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    font-size: 16px;
+    background: #3f51f5;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.auth-card button:hover {
+    background: #3345e0;
+}
+
+/* ===== LOGIN OPTIONS ===== */
+.login-options {
+    margin: 15px 0 25px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.remember-check {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: #3f51f5;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.signup-link {
+    color: #3f51f5;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* ===== TERMS CHECKBOX ===== */
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 15px 0 25px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ===== ERROR MESSAGES ===== */
+.error {
+    color: #dc3545;
+    font-size: 13px;
+    margin: -8px 0 10px 0;
+    text-align: left;
+}
+
+/* ===== AUTH FOOTER ===== */
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: #3f51f5;
+    cursor: pointer;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== FORM ELEMENTS ===== */
+input[type="checkbox"] {
+    cursor: pointer;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 1.5rem;
+        margin: 10px;
+    }
+
+    .title-heading {
+        font-size: 24px;
+    }
+
+    .login-options {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+}
