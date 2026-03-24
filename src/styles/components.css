@@ -1,0 +1,141 @@
+/* src/styles/components.css */
+.components-page {
+    padding: 20px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.components-header {
+    margin-bottom: 30px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* .dropdown-header {
+    font-size: 15px;
+    padding: 1px;
+    margin: 3px;
+    justify-content: space-between;
+} */
+
+.components-header h1 {
+    color: #2c3e50;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.components-header p {
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+.components-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.component-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid #e9ecef;
+    position: relative;
+    overflow: hidden;
+}
+
+.component-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    /* background: linear-gradient(90deg, #4361ee, #3a0ca3); */
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.component-card:hover::before {
+    transform: scaleX(1);
+}
+
+.component-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    /* border-color: #4361ee; */
+}
+
+.component-icon {
+    font-size: 2.5rem;
+    color: #4361ee;
+    margin-bottom: 15px;
+    transition: color 0.3s ease;
+}
+
+/* .component-card:hover .component-icon {
+    color: #3a0ca3;
+} */
+
+.component-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.pro-badge {
+    background: linear-gradient(135deg, #ef376e, #bb143e);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    padding-right: 5px;
+    margin-right: 10px;
+    /* text-transform: uppercase; */
+}
+
+.component-description {
+    color: #6c757d;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .components-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+    }
+
+    .components-header h1 {
+        font-size: 2rem;
+    }
+
+    .component-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .components-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .components-page {
+        padding: 15px;
+    }
+}
